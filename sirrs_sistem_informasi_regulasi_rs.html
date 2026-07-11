@@ -465,9 +465,22 @@
 
         // 1. Inisialisasi Firebase
         try {
+            // SILAKAN GANTI NILAI DI BAWAH INI DENGAN CONFIG FIREBASE MILIK ANDA
+            const myFirebaseConfig = {
+                apiKey: "AIzaSyAPNqqEJ_MZ4fzXtKkygNyxe7w9A0GXgi4",
+                authDomain: "pustakaregulasi.firebaseapp.com",
+                projectId: "pustakaregulasi",
+                storageBucket: "pustakaregulasi.firebasestorage.app",
+                messagingSenderId: "233489723351",
+                appId: "1:233489723351:web:536213b806e03155ce6592"
+            };
+
+            // Cek apakah ada config bawaan dari platform, jika tidak, gunakan myFirebaseConfig milik Anda
             const firebaseConfigStr = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
-            if (firebaseConfigStr) {
-                app = initializeApp(JSON.parse(firebaseConfigStr));
+            const finalConfig = firebaseConfigStr ? JSON.parse(firebaseConfigStr) : myFirebaseConfig;
+
+            if (finalConfig) {
+                app = initializeApp(finalConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
             }
